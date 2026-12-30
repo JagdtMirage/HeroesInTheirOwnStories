@@ -1,0 +1,23 @@
+[Unit]
+Description=Claude Dungeon Master for Discord
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=claudedm
+WorkingDirectory=/opt/claude-dm
+ExecStart=/opt/claude-dm/.venv/bin/python -u bot.py
+Restart=always
+RestartSec=15
+# 78 means a setup mistake in .env: retrying won't help
+RestartPreventExitStatus=78
+Environment=PYTHONDONTWRITEBYTECODE=1
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/claude-dm/data
+
+[Install]
+WantedBy=multi-user.target

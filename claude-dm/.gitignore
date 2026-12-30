@@ -1,0 +1,12 @@
+# Secrets
+.env
+.env.*
+!.env.example
+# Your story, history and copied book text
+campaign.md
+data/
+*.pdf
+*.tar.gz
+# Python
+.venv/
+__pycache__/

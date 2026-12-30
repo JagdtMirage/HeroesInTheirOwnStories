@@ -1,0 +1,29 @@
+#!/sbin/openrc-run
+
+name="Claude DM"
+description="Claude Dungeon Master for Discord"
+directory="/opt/claude-dm"
+command="/opt/claude-dm/.venv/bin/python"
+command_args="-u bot.py"
+command_user="claudedm:claudedm"
+supervisor="supervise-daemon"
+respawn_delay=15
+respawn_max=0
+output_log="/var/log/claude-dm.log"
+error_log="/var/log/claude-dm.log"
+export PYTHONDONTWRITEBYTECODE=1
+
+depend() {
+	need net
+	after firewall
+}
+
+start_pre() {
+	for key in DISCORD_TOKEN ANTHROPIC_API_KEY CHANNEL_ID; do
+		if ! grep -Eq "^$key=.+" "$directory/.env"; then
+			eerror "Fill in $key in $directory/.env first"
+			return 1
+		fi
+	done
+	checkpath -f -m 0640 -o claudedm:claudedm /var/log/claude-dm.log
+}
